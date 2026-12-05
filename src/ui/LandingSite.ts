@@ -324,21 +324,6 @@ export function mountLandingSite(
               </div>
             </div>
 
-            <div class="dl-card ${visitorOS === 'ios' ? 'dl-card-featured' : ''}">
-              <div class="dl-head">
-                <span class="dl-os-icon">📱</span>
-                <div>
-                  <h3>iOS (iPhone / iPad)</h3>
-                  <span class="dl-meta">${t.dlIosMeta}</span>
-                </div>
-              </div>
-              <p class="dl-desc">${t.dlIosDesc}</p>
-              <div class="dl-actions">
-                <button type="button" class="sf-btn dl-btn" disabled style="opacity: 0.72; cursor: default;">${t.dlIosGuideBtn}</button>
-                <button type="button" class="sf-btn dl-btn-sec sf-ios-web-btn">${t.dlIosIpa}</button>
-              </div>
-            </div>
-
             <div class="dl-card ${visitorOS === 'linux' ? 'dl-card-featured' : ''}">
               <div class="dl-head">
                 <span class="dl-os-icon">🐧</span>
@@ -374,7 +359,7 @@ export function mountLandingSite(
 
       <footer class="land-footer">
         <span>${t.footerCopy}</span>
-        <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener">Tribute ($5)</a>
+        <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener">Subscribe via Tribute ($3.50/mo)</a>
       </footer>
 
       <div class="ios-modal hidden" id="pay-unlock-modal">
