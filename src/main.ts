@@ -1,4 +1,5 @@
 import './styles.css';
+import { inject as injectAnalytics } from '@vercel/analytics';
 import { SnowSimulation } from './core/SnowSimulation';
 import { StateStore } from './core/state';
 import type { AppSettings, Point, RuntimePlatform } from './core/types';
@@ -33,6 +34,7 @@ function shouldBootLandingSite(platform: RuntimePlatform): boolean {
 }
 
 function bootstrap(): void {
+  if (!window.snowflakeElectron) injectAnalytics();
   const platform: RuntimePlatform = detectRuntimePlatform();
   const electron = window.snowflakeElectron;
   const store = new StateStore(platform);
