@@ -9,6 +9,7 @@ import { Canvas2DSnowRenderer } from './renderer/Canvas2DSnowRenderer';
 import { LiveWallpaperCanvas } from './renderer/LiveWallpaperCanvas';
 import { WebGLSnowRenderer } from './renderer/WebGLSnowRenderer';
 import { mountLandingSite } from './ui/LandingSite';
+import { mountPrivacyPage } from './ui/PrivacyPage';
 import { SettingsPanel } from './ui/SettingsPanel';
 import { SnowmanHUD } from './ui/SnowmanHUD';
 import { VirtualWindowsLayer } from './ui/VirtualWindowsLayer';
@@ -33,12 +34,25 @@ function shouldBootLandingSite(platform: RuntimePlatform): boolean {
   return platform === 'web' || platform === 'mobile';
 }
 
+function isPrivacyPath(): boolean {
+  return window.location.pathname.replace(/\/+$/, '') === '/privacy';
+}
+
 function bootstrap(): void {
   if (!window.snowflakeElectron) injectAnalytics();
   const platform: RuntimePlatform = detectRuntimePlatform();
   const electron = window.snowflakeElectron;
   const store = new StateStore(platform);
   const appRoot = document.getElementById('app') as HTMLDivElement;
+
+  if (
+    isPrivacyPath() &&
+    !window.snowflakeElectron &&
+    !window.Capacitor?.isNativePlatform?.()
+  ) {
+    mountPrivacyPage(appRoot);
+    return;
+  }
 
   if (shouldBootLandingSite(platform)) {
     mountLandingSite(appRoot, store.get(), () => {

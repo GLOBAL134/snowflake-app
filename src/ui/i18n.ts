@@ -69,6 +69,7 @@ export interface SiteStrings {
   dlCodePlaceholder: string;
   dlUnlockBtn: string;
   dlInvalidCode: string;
+  dlChannelNotice: string;
   dlUnlockedBadge: string;
   dlMacMeta: string;
   dlMacDesc: string;
@@ -100,21 +101,22 @@ export interface SiteStrings {
   iosModalSteps: [string, string, string];
   iosModalLaunch: string;
   footerCopy: string;
+  footerBuy: string;
 }
 
 export const STRINGS: Record<Lang, SiteStrings> = {
   en: {
     navDemo: 'Live Demo',
     navFeatures: 'Features',
-    navDownload: 'Start — $3.50',
+    navDownload: 'Download — $3.50',
     navFullscreen: '▶ Fullscreen',
-    navBuy: 'Start — $3.50',
+    navBuy: 'Get — $3.50',
     heroPill: 'macOS · Windows · Linux · Android · Web',
     heroTitle: 'Cozy winter snow, real drifts & festive lights right on your screen',
     heroSub:
-      'Real-time snow accumulation on windows & dock, interactive mitten & snowman builder, smart snowplows, and a cozy winter cabin. Try it live right here or start for $3.50 in your first month.',
-    heroBuyCta: '❄️ Start SnowFlake — $3.50 first month',
-    heroUnlockedCta: '⬇ Download Installers (Unlocked)',
+      'Real-time snow accumulation on windows & dock, interactive mitten & snowman builder, smart snowplows, and a cozy winter cabin. Try it live right here, or pay $3.50 once for full access forever.',
+    heroBuyCta: '❄️ Get SnowFlake — $3.50 one-time',
+    heroUnlockedCta: '⬇ Get SnowFlake — $3.50 one-time',
     heroTryDemo: '✨ Try Live Demo Below',
     heroFullscreen: '🖥 Fullscreen Preview',
     heroStrip1: '✓ One-click .pkg/.dmg for Mac',
@@ -180,17 +182,22 @@ export const STRINGS: Record<Lang, SiteStrings> = {
       }
     ],
     dlTitle: 'Download SnowFlake for All Devices',
-    dlSubLocked: 'Subscribe for $3.50 in your first month (then $5/mo). Cancel anytime. Unlocks all desktop & Android installers.',
-    dlSubUnlocked: 'Unlocked! Choose your platform to download in one click.',
-    dlLockedBannerTitle: 'Unlock all installers — $3.50 first month',
+    dlSubLocked:
+      '$3.50 one-time · full access forever. After payment via Tribute you get access to the private Snowflake_app channel — installers and the access code are in the pinned post.',
+    dlSubUnlocked:
+      '$3.50 one-time · full access forever. After payment via Tribute you get access to the private Snowflake_app channel — installers and the access code are in the pinned post.',
+    dlLockedBannerTitle: 'Get full access — $3.50 one-time',
     dlLockedBannerDesc:
-      'Subscribe via Tribute for $3.50 in your first month (then $5/mo, cancel anytime), then enter the access code you receive after payment to unlock instant 1-click downloads for macOS, Windows, Linux, Android, and the web.',
-    dlPayBtn: '💳 Subscribe — $3.50 first month',
-    dlHaveCodeBtn: '🔑 I already have a code',
-    dlCodePlaceholder: 'Enter access code (from Tribute)',
-    dlUnlockBtn: 'Unlock Downloads',
-    dlInvalidCode: 'Invalid access code. Please check the code from your Tribute receipt.',
-    dlUnlockedBadge: '✓ Access unlocked — ready to download',
+      'Pay $3.50 once via Tribute and join the private Snowflake_app Telegram channel. Installers for every platform and the access code are in the pinned post. One payment, yours forever.',
+    dlPayBtn: '💳 Pay $3.50 once',
+    dlHaveCodeBtn: '🔑 Already purchased? Enter access code',
+    dlCodePlaceholder: 'Access code from the pinned post',
+    dlUnlockBtn: 'Unlock downloads',
+    dlInvalidCode:
+      'That code didn’t match. Copy the access code from the pinned post in the Snowflake_app channel and try again.',
+    dlChannelNotice:
+      'Enter the access code from the pinned post in the Snowflake_app Telegram channel to unlock downloads here — or just use the installer links in that pinned post.',
+    dlUnlockedBadge: '✓ Access code accepted — downloads unlocked below',
     dlMacMeta: 'Apple Silicon (M1–M4) · macOS 12+',
     dlMacDesc: 'Native menu bar overlay above all windows, Dock tracking & launch at login.',
     dlMacPkg: '⬇ Download Installer (.pkg)',
@@ -213,11 +220,13 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     dlWebMeta: 'Any browser · Instant launch',
     dlWebDesc: 'Run full-screen SnowFlake right in your browser or install as a standalone PWA.',
     dlWebLaunch: '▶ Launch Fullscreen',
-    dlLockedBtnPrefix: '🔒 Subscribe — ',
-    payModalTitle: 'Get SnowFlake — $3.50 first month',
-    payModalStep1: '1. Subscribe via Tribute ($3.50 first month, then $5/mo, cancel anytime):',
-    payModalStep2: '2. Enter the access code shown after payment to unlock all downloads:',
-    payModalPayLink: '💳 Open Tribute Subscription ($3.50 first month)',
+    dlLockedBtnPrefix: '🔒 $3.50 — ',
+    payModalTitle: 'Get SnowFlake — $3.50 one-time',
+    payModalStep1:
+      '1. Pay $3.50 once via Tribute — full access forever, no recurring charges. After payment you’ll be invited to the private Snowflake_app channel:',
+    payModalStep2:
+      '2. The pinned post in that channel has the installers and the access code. Already have the code? Enter it below to unlock downloads on this page too.',
+    payModalPayLink: '💳 Pay $3.50 once via Tribute',
     iosModalTitle: '📲 Install on iPhone / iPad / Android',
     iosModalSteps: [
       'Tap the Share button (square with up arrow) in Safari on iPhone, or the ⋮ menu in Chrome on Android.',
@@ -225,20 +234,21 @@ export const STRINGS: Record<Lang, SiteStrings> = {
       'Open SnowFlake from your Home Screen — it launches full-screen without browser bars!'
     ],
     iosModalLaunch: '▶ Open Fullscreen Mode',
-    footerCopy: '❄️ SnowFlake v2.4 — Cross-platform winter overlay & live wallpaper'
+    footerCopy: '❄️ SnowFlake v2.4 — Cross-platform winter overlay & live wallpaper',
+    footerBuy: 'Get SnowFlake — $3.50 one-time'
   },
   ru: {
     navDemo: 'Демо',
     navFeatures: 'Возможности',
-    navDownload: 'Начать — $3.50',
+    navDownload: 'Скачать — $3.50',
     navFullscreen: '▶ На весь экран',
-    navBuy: 'Начать — $3.50',
+    navBuy: 'Купить — $3.50',
     heroPill: 'macOS · Windows · Linux · Android · Web',
     heroTitle: 'Уютный снег, живые сугробы и гирлянды для любого устройства',
     heroSub:
-      'Настоящая физика снега на окнах и панели задач, варежка и лепка снеговиков, умный снегоуборщик и зимний домик. Попробуйте вживую ниже или начните за $3.50 в первый месяц.',
-    heroBuyCta: '❄️ Начать — $3.50 первый месяц',
-    heroUnlockedCta: '⬇ Скачать установщики (Открыто)',
+      'Настоящая физика снега на окнах и панели задач, варежка и лепка снеговиков, умный снегоуборщик и зимний домик. Попробуйте вживую ниже или оплатите $3.50 разово — доступ навсегда.',
+    heroBuyCta: '❄️ Получить SnowFlake — $3.50 разово',
+    heroUnlockedCta: '⬇ Получить SnowFlake — $3.50 разово',
     heroTryDemo: '✨ Попробовать демо ниже',
     heroFullscreen: '🖥 Весь экран (PWA)',
     heroStrip1: '✓ Авто-установщик .pkg/.dmg для Mac',
@@ -304,17 +314,22 @@ export const STRINGS: Record<Lang, SiteStrings> = {
       }
     ],
     dlTitle: 'Получить SnowFlake для всех устройств',
-    dlSubLocked: 'Подписка $3.50 в первый месяц (далее $5/мес). Отмена в любой момент. Открывает все установщики для desktop и Android.',
-    dlSubUnlocked: 'Доступ открыт! Выберите ваше устройство для скачивания в один клик.',
-    dlLockedBannerTitle: 'Откройте все установщики — $3.50 первый месяц',
+    dlSubLocked:
+      '$3.50 разово · доступ навсегда. После оплаты через Tribute вы получите доступ в приватный канал Snowflake_app — установщики и код доступа будут в закрепе.',
+    dlSubUnlocked:
+      '$3.50 разово · доступ навсегда. После оплаты через Tribute вы получите доступ в приватный канал Snowflake_app — установщики и код доступа будут в закрепе.',
+    dlLockedBannerTitle: 'Полный доступ — $3.50 разово',
     dlLockedBannerDesc:
-      'Оформите подписку в Tribute за $3.50 в первый месяц (далее $5/мес, отмена в любой момент), затем введите код доступа, который вы получите после оплаты, чтобы скачать версии для macOS, Windows, Linux, Android и web.',
-    dlPayBtn: '💳 Подписаться — $3.50 первый месяц',
-    dlHaveCodeBtn: '🔑 У меня уже есть код',
-    dlCodePlaceholder: 'Введите код доступа (из Tribute)',
-    dlUnlockBtn: 'Открыть скачивание',
-    dlInvalidCode: 'Неверный код доступа. Проверьте код в сообщении после оплаты в Tribute.',
-    dlUnlockedBadge: '✓ Доступ открыт — можно скачивать',
+      'Оплатите $3.50 один раз через Tribute и присоединитесь к приватному каналу Snowflake_app. Установщики для всех платформ и код доступа — в закреплённом посте. Один платёж, доступ навсегда.',
+    dlPayBtn: '💳 Оплатить $3.50 разово',
+    dlHaveCodeBtn: '🔑 Уже купили? Ввести код доступа',
+    dlCodePlaceholder: 'Код доступа из закреплённого поста',
+    dlUnlockBtn: 'Открыть загрузки',
+    dlInvalidCode:
+      'Код не совпал. Скопируйте код доступа из закреплённого поста в канале Snowflake_app и попробуйте ещё раз.',
+    dlChannelNotice:
+      'Введите код доступа из закреплённого поста в телеграм-канале Snowflake_app, чтобы открыть загрузки здесь, — или просто воспользуйтесь ссылками установщиков из этого закрепа.',
+    dlUnlockedBadge: '✓ Код принят — загрузки открыты ниже',
     dlMacMeta: 'Apple Silicon (M1–M4) · macOS 12+',
     dlMacDesc: 'Нативный оверлей в меню-баре поверх всех окон, отслеживание Dock и автозапуск.',
     dlMacPkg: '⬇ Скачать установщик (.pkg)',
@@ -337,11 +352,13 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     dlWebMeta: 'Любой браузер · Быстрый запуск',
     dlWebDesc: 'Запустите полноэкранный SnowFlake прямо в браузере или установите как PWA.',
     dlWebLaunch: '▶ На весь экран',
-    dlLockedBtnPrefix: '🔒 Subscribe — ',
-    payModalTitle: 'SnowFlake — $3.50 первый месяц',
-    payModalStep1: '1. Оформите подписку в Tribute ($3.50 первый месяц, далее $5/мес, отмена в любой момент):',
-    payModalStep2: '2. Введите код доступа после оплаты, чтобы открыть все ссылки для скачивания:',
-    payModalPayLink: '💳 Оформить подписку ($3.50 первый месяц)',
+    dlLockedBtnPrefix: '🔒 $3.50 — ',
+    payModalTitle: 'SnowFlake — $3.50 разово',
+    payModalStep1:
+      '1. Оплатите $3.50 разово через Tribute — доступ навсегда, без повторных списаний. После оплаты придёт инвайт в приватный канал Snowflake_app:',
+    payModalStep2:
+      '2. В закреплённом посте канала — установщики и код доступа. Уже есть код? Введите его ниже, чтобы также открыть загрузки на этой странице.',
+    payModalPayLink: '💳 Оплатить $3.50 разово через Tribute',
     iosModalTitle: '📲 Установка на iPhone / iPad / Android',
     iosModalSteps: [
       'Нажмите «Поделиться» (квадрат со стрелкой вверх) в Safari на iPhone или меню ⋮ в Chrome на Android.',
@@ -349,6 +366,7 @@ export const STRINGS: Record<Lang, SiteStrings> = {
       'Откройте иконку SnowFlake — приложение запустится на весь экран без рамок браузера!'
     ],
     iosModalLaunch: '▶ Открыть полноэкранный режим',
-    footerCopy: '❄️ SnowFlake v2.4 — кроссплатформенный зимний оверлей и живые обои'
+    footerCopy: '❄️ SnowFlake v2.4 — кроссплатформенный зимний оверлей и живые обои',
+    footerBuy: 'Получить SnowFlake — $3.50 разово'
   }
 };

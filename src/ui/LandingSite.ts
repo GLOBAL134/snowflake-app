@@ -48,26 +48,32 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
-async function verifyUnlockCode(code: string): Promise<DownloadLinks | null> {
+type AccessCheckResult =
+  | { status: 'verified'; downloads: DownloadLinks }
+  | { status: 'not_configured' }
+  | { status: 'invalid' };
+
+async function verifyAccessCode(code: string): Promise<AccessCheckResult> {
   try {
     const res = await fetch('./api/unlock', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code })
     });
-    if (!res.ok) return null;
-    const data = (await res.json()) as { ok?: boolean; downloads?: DownloadLinks };
-    if (data.ok && data.downloads) {
-      try {
-        localStorage.setItem(UNLOCK_STORAGE_KEY, code.trim());
-      } catch {
-        // ignore
-      }
-      return data.downloads;
+    const data = (await res.json().catch(() => ({}))) as {
+      ok?: boolean;
+      error?: string;
+      downloads?: DownloadLinks;
+    };
+    if (res.status === 503 || data.error === 'code_not_configured') {
+      return { status: 'not_configured' };
     }
-    return null;
+    if (res.ok && data.ok && data.downloads) {
+      return { status: 'verified', downloads: data.downloads };
+    }
+    return { status: 'invalid' };
   } catch {
-    return null;
+    return { status: 'invalid' };
   }
 }
 
@@ -174,7 +180,7 @@ export function mountLandingSite(
             ${lang === 'en' ? '🌐 EN' : '🌐 RU'}
           </button>
           <button type="button" class="sf-btn sf-btn-small" id="nav-fullscreen-btn">${t.navFullscreen}</button>
-          <a href="#download" class="sf-btn sf-btn-small sf-btn-primary">${unlocked ? '⬇ Download' : t.navBuy}</a>
+          <a href="#download" class="sf-btn sf-btn-small sf-btn-primary">${t.navBuy}</a>
         </div>
       </header>
 
@@ -359,7 +365,10 @@ export function mountLandingSite(
 
       <footer class="land-footer">
         <span>${t.footerCopy}</span>
-        <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener">Subscribe via Tribute ($3.50/mo)</a>
+        <span class="privacy-footer-links">
+          <a href="/privacy">Privacy</a>
+          <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener">${t.footerBuy}</a>
+        </span>
       </footer>
 
       <div class="ios-modal hidden" id="pay-unlock-modal">
@@ -378,6 +387,7 @@ export function mountLandingSite(
             <button type="submit" class="sf-btn sf-btn-primary dl-btn">${t.dlUnlockBtn}</button>
           </form>
           <div class="unlock-error hidden" id="unlock-error-msg">${t.dlInvalidCode}</div>
+          <div class="unlock-success hidden" id="unlock-success-msg">${t.dlChannelNotice}</div>
         </div>
       </div>
 
@@ -458,12 +468,25 @@ export function mountLandingSite(
       e.preventDefault();
       const input = page.querySelector('#unlock-code-input') as HTMLInputElement;
       const errEl = page.querySelector('#unlock-error-msg') as HTMLDivElement;
+      const successEl = page.querySelector('#unlock-success-msg') as HTMLDivElement;
       errEl.classList.add('hidden');
-      const result = await verifyUnlockCode(input.value);
-      if (result) {
-        downloads = result;
+      successEl.classList.add('hidden');
+      if (!input.value.trim()) {
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const result = await verifyAccessCode(input.value);
+      if (result.status === 'verified') {
+        downloads = result.downloads;
+        try {
+          localStorage.setItem(UNLOCK_STORAGE_KEY, input.value.trim());
+        } catch {
+          // ignore
+        }
         payModal.classList.add('hidden');
         renderPage();
+      } else if (result.status === 'not_configured') {
+        successEl.classList.remove('hidden');
       } else {
         errEl.classList.remove('hidden');
       }
@@ -744,9 +767,9 @@ export function mountLandingSite(
   }
   const candidateCode = urlCode || savedCode;
   if (candidateCode) {
-    void verifyUnlockCode(candidateCode).then((res) => {
-      if (res) {
-        downloads = res;
+    void verifyAccessCode(candidateCode).then((res) => {
+      if (res.status === 'verified') {
+        downloads = res.downloads;
         renderPage();
         if (urlCode) {
           page.querySelector('#download')?.scrollIntoView({ behavior: 'smooth' });

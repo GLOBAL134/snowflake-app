@@ -1,7 +1,6 @@
 interface ApiRequest {
   method?: string;
-  body?: { code?: string } | string;
-  query?: Record<string, string | string[] | undefined>;
+  body?: { code?: string; license_key?: string } | string;
 }
 
 interface ApiResponse {
@@ -22,34 +21,54 @@ const DOWNLOAD_URLS = {
   iosIpa: `${RELEASE_BASE}/SnowFlake-iOS-unsigned.ipa`
 };
 
+function readCode(req: ApiRequest): string {
+  let body = req.body;
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body) as { code?: string; license_key?: string };
+    } catch {
+      body = {};
+    }
+  }
+  if (!body || typeof body !== 'object') return '';
+  return (body.code || body.license_key || '').trim();
+}
+
 export default function handler(req: ApiRequest, res: ApiResponse): void {
   res.setHeader('Cache-Control', 'no-store');
 
-  if (req.method !== 'POST' && req.method !== 'GET') {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     res.status(405).json({ ok: false, error: 'Method not allowed' });
     return;
   }
 
-  let rawCode = '';
-  if (req.method === 'GET') {
-    const q = req.query?.code;
-    rawCode = Array.isArray(q) ? q[0] || '' : q || '';
-  } else {
-    let body = req.body;
-    if (typeof body === 'string') {
-      try {
-        body = JSON.parse(body) as { code?: string };
-      } catch {
-        body = {};
-      }
-    }
-    rawCode = (body && typeof body === 'object' ? body.code : '') || '';
+  const provided = readCode(req);
+  if (!provided) {
+    res.status(400).json({ ok: false, error: 'Access code is required' });
+    return;
   }
 
-  const expected = (process.env.SNOWFLAKE_ACCESS_CODE || 'SNOWFLAKE-2026').trim().toUpperCase();
-  const provided = rawCode.trim().toUpperCase();
+  // Delivery model: the buyer pays $3.50 one-time via Tribute
+  // (https://web.tribute.tg/s/1dXM), gets an invite to the private
+  // Snowflake_app Telegram channel, and finds the installers plus the
+  // access code in the pinned post. This endpoint compares the submitted
+  // code with the ACCESS_CODE env set in Vercel.
+  const expected = (process.env.ACCESS_CODE || process.env.SNOWFLAKE_ACCESS_CODE || '')
+    .trim()
+    .toUpperCase();
 
-  if (!provided || provided !== expected) {
+  if (!expected) {
+    res.status(503).json({
+      ok: false,
+      error: 'code_not_configured',
+      message:
+        'Downloads are delivered in the private Snowflake_app Telegram channel — installer links and the access code are in the pinned post.'
+    });
+    return;
+  }
+
+  if (provided.toUpperCase() !== expected) {
     res.status(403).json({ ok: false, error: 'Invalid access code' });
     return;
   }
