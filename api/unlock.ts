@@ -17,8 +17,7 @@ const DOWNLOAD_URLS = {
   winExe: `${RELEASE_BASE}/SnowFlake-Setup-2.4.0-x64.exe`,
   linuxDeb: `${RELEASE_BASE}/snowflake-crossplatform_2.4.0_amd64.deb`,
   linuxAppImage: `${RELEASE_BASE}/SnowFlake-2.4.0.AppImage`,
-  androidApk: `${RELEASE_BASE}/SnowFlake-Android.apk`,
-  iosIpa: `${RELEASE_BASE}/SnowFlake-iOS-unsigned.ipa`
+  androidApk: `${RELEASE_BASE}/SnowFlake-Android.apk`
 };
 
 function readCode(req: ApiRequest): string {

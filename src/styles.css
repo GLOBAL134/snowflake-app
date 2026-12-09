@@ -68,7 +68,7 @@ html.mode-standalone body.no-wallpaper {
   touch-action: none;
 }
 
-/* Virtual draggable winter windows (Web / iOS / Android / Sandbox) */
+/* Virtual draggable winter windows (Web / Android / Sandbox) */
 .virtual-window {
   position: absolute;
   border-radius: 14px;
@@ -972,7 +972,7 @@ html.mode-landing #app {
   text-decoration: none;
 }
 
-.ios-modal {
+.pwa-modal {
   position: fixed;
   inset: 0;
   z-index: 60;
@@ -984,11 +984,11 @@ html.mode-landing #app {
   padding: 16px;
 }
 
-.ios-modal.hidden {
+.pwa-modal.hidden {
   display: none;
 }
 
-.ios-modal-card {
+.pwa-modal-card {
   width: 100%;
   max-width: 420px;
   border-radius: 18px;
@@ -1001,7 +1001,7 @@ html.mode-landing #app {
   gap: 12px;
 }
 
-.ios-steps {
+.pwa-steps {
   margin: 0;
   padding-left: 18px;
   display: flex;

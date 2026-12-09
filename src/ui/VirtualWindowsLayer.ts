@@ -12,7 +12,7 @@ interface VirtualCard {
 }
 
 /**
- * Interactive draggable winter cards for Web, iOS, Android, and Electron Sandbox mode.
+ * Interactive draggable winter cards for Web, Android, and Electron Sandbox mode.
  * Exposes their bounding rects in bottom-left coordinates to SnowSimulation so
  * snowdrifts, garlands, snowballs, and snowplows interact with them just like OS windows.
  */

@@ -82,10 +82,6 @@ export interface SiteStrings {
   dlAndDesc: string;
   dlAndApk: string;
   dlPwaBtn: string;
-  dlIosMeta: string;
-  dlIosDesc: string;
-  dlIosGuideBtn: string;
-  dlIosIpa: string;
   dlLinuxMeta: string;
   dlLinuxDesc: string;
   dlLinuxDeb: string;
@@ -97,9 +93,9 @@ export interface SiteStrings {
   payModalStep1: string;
   payModalStep2: string;
   payModalPayLink: string;
-  iosModalTitle: string;
-  iosModalSteps: [string, string, string];
-  iosModalLaunch: string;
+  pwaModalTitle: string;
+  pwaModalSteps: [string, string, string];
+  pwaModalLaunch: string;
   footerCopy: string;
   footerBuy: string;
 }
@@ -209,11 +205,6 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     dlAndDesc: 'Touch mitten, snowman builder, tilt-to-wind gyroscope, and live winter cabin.',
     dlAndApk: '⬇ Download APK',
     dlPwaBtn: '📲 Install PWA',
-    dlIosMeta: 'Not available on iOS',
-    dlIosDesc:
-      'SnowFlake does not support iPhone or iPad yet. Use macOS, Windows, Linux, Android, or the web version.',
-    dlIosGuideBtn: '❌ Not available on iOS',
-    dlIosIpa: '▶ Web Preview',
     dlLinuxMeta: 'Ubuntu / Debian / AppImage (x64)',
     dlLinuxDesc: 'Ready-to-install .deb package and portable AppImage.',
     dlLinuxDeb: '⬇ Download .deb',
@@ -227,13 +218,13 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     payModalStep2:
       '2. The pinned post in that channel has the installers and the access code. Already have the code? Enter it below to unlock downloads on this page too.',
     payModalPayLink: '💳 Pay $3.50 once via Tribute',
-    iosModalTitle: '📲 Install on iPhone / iPad / Android',
-    iosModalSteps: [
-      'Tap the Share button (square with up arrow) in Safari on iPhone, or the ⋮ menu in Chrome on Android.',
+    pwaModalTitle: '📲 Install SnowFlake as an app',
+    pwaModalSteps: [
+      'Open your browser menu — the Share button or the ⋮ menu.',
       'Select "Add to Home Screen" (or "Install app").',
       'Open SnowFlake from your Home Screen — it launches full-screen without browser bars!'
     ],
-    iosModalLaunch: '▶ Open Fullscreen Mode',
+    pwaModalLaunch: '▶ Open Fullscreen Mode',
     footerCopy: '❄️ SnowFlake v2.4 — Cross-platform winter overlay & live wallpaper',
     footerBuy: 'Get SnowFlake — $3.50 one-time'
   },
@@ -341,11 +332,6 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     dlAndDesc: 'Свайпы пальцем, лепка снеговиков, ветер наклоном телефона и живой домик.',
     dlAndApk: '⬇ Скачать APK',
     dlPwaBtn: '📲 Установить PWA',
-    dlIosMeta: 'Недоступно на iOS',
-    dlIosDesc:
-      'Нативная версия для iPhone и iPad скоро появится. А пока можно попробовать интерактивную веб-версию прямо в Safari.',
-    dlIosGuideBtn: '❌ Недоступно на iOS',
-    dlIosIpa: '▶ Веб-версия',
     dlLinuxMeta: 'Ubuntu / Debian / AppImage (x64)',
     dlLinuxDesc: 'Готовый пакет .deb для автоматической установки и универсальный AppImage.',
     dlLinuxDeb: '⬇ Скачать .deb',
@@ -359,13 +345,13 @@ export const STRINGS: Record<Lang, SiteStrings> = {
     payModalStep2:
       '2. В закреплённом посте канала — установщики и код доступа. Уже есть код? Введите его ниже, чтобы также открыть загрузки на этой странице.',
     payModalPayLink: '💳 Оплатить $3.50 разово через Tribute',
-    iosModalTitle: '📲 Установка на iPhone / iPad / Android',
-    iosModalSteps: [
-      'Нажмите «Поделиться» (квадрат со стрелкой вверх) в Safari на iPhone или меню ⋮ в Chrome на Android.',
+    pwaModalTitle: '📲 Установить SnowFlake как приложение',
+    pwaModalSteps: [
+      'Откройте меню браузера — кнопку «Поделиться» или меню ⋮.',
       'Выберите «На экран „Домой“» (или «Установить приложение»).',
       'Откройте иконку SnowFlake — приложение запустится на весь экран без рамок браузера!'
     ],
-    iosModalLaunch: '▶ Открыть полноэкранный режим',
+    pwaModalLaunch: '▶ Открыть полноэкранный режим',
     footerCopy: '❄️ SnowFlake v2.4 — кроссплатформенный зимний оверлей и живые обои',
     footerBuy: 'Получить SnowFlake — $3.50 разово'
   }

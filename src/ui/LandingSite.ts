@@ -25,14 +25,15 @@ interface DownloadLinks {
   linuxDeb: string;
   linuxAppImage: string;
   androidApk: string;
-  iosIpa: string;
 }
 
-type DetectedOS = 'mac' | 'windows' | 'linux' | 'android' | 'ios';
+// 'mobile-web' covers phone/tablet browsers (incl. Apple mobile Safari),
+// which get touch/tilt handling in the web demo but no native download.
+type DetectedOS = 'mac' | 'windows' | 'linux' | 'android' | 'mobile-web';
 
 function detectVisitorOS(): DetectedOS {
   const ua = navigator.userAgent || '';
-  if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'mobile-web';
   if (/Android/i.test(ua)) return 'android';
   if (/Win/i.test(ua)) return 'windows';
   if (/Linux/i.test(ua)) return 'linux';
@@ -373,8 +374,8 @@ export function mountLandingSite(
         </span>
       </footer>
 
-      <div class="ios-modal hidden" id="pay-unlock-modal">
-        <div class="ios-modal-card">
+      <div class="pwa-modal hidden" id="pay-unlock-modal">
+        <div class="pwa-modal-card">
           <div class="sf-header">
             <strong>💳 ${t.payModalTitle}</strong>
             <button type="button" class="sf-icon-close" id="pay-modal-close">✕</button>
@@ -393,17 +394,17 @@ export function mountLandingSite(
         </div>
       </div>
 
-      <div class="ios-modal hidden" id="ios-install-modal">
-        <div class="ios-modal-card">
+      <div class="pwa-modal hidden" id="pwa-install-modal">
+        <div class="pwa-modal-card">
           <div class="sf-header">
-            <strong>${t.iosModalTitle}</strong>
-            <button type="button" class="sf-icon-close" id="ios-modal-close">✕</button>
+            <strong>${t.pwaModalTitle}</strong>
+            <button type="button" class="sf-icon-close" id="pwa-modal-close">✕</button>
           </div>
-          <ol class="ios-steps">
-            ${t.iosModalSteps.map((s) => `<li>${s}</li>`).join('')}
+          <ol class="pwa-steps">
+            ${t.pwaModalSteps.map((s) => `<li>${s}</li>`).join('')}
           </ol>
           <div class="sf-row-gap">
-            <button type="button" class="sf-btn sf-btn-primary sf-flex-1" id="ios-modal-launch">${t.iosModalLaunch}</button>
+            <button type="button" class="sf-btn sf-btn-primary sf-flex-1" id="pwa-modal-launch">${t.pwaModalLaunch}</button>
           </div>
         </div>
       </div>
@@ -505,23 +506,22 @@ export function mountLandingSite(
       }
     });
 
-    // PWA & iOS Install modal
-    const iosModal = page.querySelector('#ios-install-modal') as HTMLDivElement;
+    // PWA install modal (fallback instructions when no install prompt fires)
+    const installModal = page.querySelector('#pwa-install-modal') as HTMLDivElement;
     const openInstallHelper = async () => {
       if (deferredInstallPrompt) {
         await deferredInstallPrompt.prompt();
         deferredInstallPrompt = null;
         return;
       }
-      iosModal.classList.remove('hidden');
+      installModal.classList.remove('hidden');
     };
-    page.querySelector('.sf-ios-web-btn')?.addEventListener('click', openFullscreen);
     page.querySelector('.sf-pwa-trigger')?.addEventListener('click', () => void openInstallHelper());
     page.querySelector('#sf-pwa-install-btn')?.addEventListener('click', () => void openInstallHelper());
-    page.querySelector('#ios-modal-close')?.addEventListener('click', () => iosModal.classList.add('hidden'));
-    page.querySelector('#ios-modal-launch')?.addEventListener('click', openFullscreen);
-    iosModal.addEventListener('click', (e) => {
-      if (e.target === iosModal) iosModal.classList.add('hidden');
+    page.querySelector('#pwa-modal-close')?.addEventListener('click', () => installModal.classList.add('hidden'));
+    page.querySelector('#pwa-modal-launch')?.addEventListener('click', openFullscreen);
+    installModal.addEventListener('click', (e) => {
+      if (e.target === installModal) installModal.classList.add('hidden');
     });
   }
 
@@ -807,7 +807,7 @@ export function mountLandingSite(
     last = now;
 
     sim.syncWindows(captureDemoSnapshot(), false, now * 0.001);
-    sim.step(dt, settings, visitorOS === 'android' || visitorOS === 'ios');
+    sim.step(dt, settings, visitorOS === 'android' || visitorOS === 'mobile-web');
     renderer?.render(sim, settings);
 
     if (settings.liveWallpaperEnabled && now - lastWall >= 32) {
