@@ -8,6 +8,7 @@ import { MotionWindController } from './platform/motionWind';
 import { Canvas2DSnowRenderer } from './renderer/Canvas2DSnowRenderer';
 import { LiveWallpaperCanvas } from './renderer/LiveWallpaperCanvas';
 import { WebGLSnowRenderer } from './renderer/WebGLSnowRenderer';
+import { captureUtmFromUrl } from './analytics';
 import { mountLandingSite } from './ui/LandingSite';
 import { mountPrivacyPage } from './ui/PrivacyPage';
 import { SettingsPanel } from './ui/SettingsPanel';
@@ -39,7 +40,10 @@ function isPrivacyPath(): boolean {
 }
 
 function bootstrap(): void {
-  if (!window.snowflakeElectron) injectAnalytics();
+  if (!window.snowflakeElectron) {
+    injectAnalytics();
+    captureUtmFromUrl();
+  }
   const platform: RuntimePlatform = detectRuntimePlatform();
   const electron = window.snowflakeElectron;
   const store = new StateStore(platform);

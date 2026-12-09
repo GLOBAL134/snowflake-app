@@ -1,3 +1,5 @@
+import { trackCheckoutClick, withUtm } from '../analytics';
+
 const CONTACT_EMAIL = 'support@launchpad.pro';
 const TRIBUTE_PAY_URL = 'https://web.tribute.tg/s/1dXM';
 const VERCEL_PRIVACY_URL = 'https://vercel.com/legal/privacy-policy';
@@ -5,6 +7,8 @@ const VERCEL_PRIVACY_URL = 'https://vercel.com/legal/privacy-policy';
 export function mountPrivacyPage(appRoot: HTMLDivElement): void {
   document.documentElement.classList.add('mode-landing', 'mode-privacy');
   document.title = 'Privacy Policy — SnowFlake';
+
+  const payUrl = withUtm(TRIBUTE_PAY_URL);
 
   const page = document.createElement('div');
   page.className = 'landing-page privacy-page';
@@ -89,7 +93,7 @@ export function mountPrivacyPage(appRoot: HTMLDivElement): void {
           <li>
             <strong>Tribute</strong> — one-time payment processing via Telegram; after payment, access to the
             private Snowflake_app channel with installers and the access code.
-            <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener noreferrer">SnowFlake checkout on Tribute</a>
+            <a href="${payUrl}" target="_blank" rel="noopener noreferrer">SnowFlake checkout on Tribute</a>
           </li>
         </ul>
 
@@ -119,11 +123,21 @@ export function mountPrivacyPage(appRoot: HTMLDivElement): void {
       <span>© 2026 SnowFlake. All rights reserved.</span>
       <span class="privacy-footer-links">
         <a href="/privacy" aria-current="page">Privacy</a>
-        <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener noreferrer">Buy via Tribute</a>
+        <a href="${payUrl}" target="_blank" rel="noopener noreferrer">Buy via Tribute</a>
         <a href="/#download">Download</a>
       </span>
     </footer>
   `;
 
   appRoot.appendChild(page);
+
+  // Funnel attribution: clicks on the Tribute checkout links fire
+  // `checkout_click` with the UTMs captured on the landing page.
+  page.addEventListener('click', (e) => {
+    const anchor = (e.target as HTMLElement | null)?.closest?.('a');
+    const href = anchor?.getAttribute('href') || '';
+    if (href.includes('web.tribute.tg/s/')) {
+      trackCheckoutClick('snowflake');
+    }
+  });
 }

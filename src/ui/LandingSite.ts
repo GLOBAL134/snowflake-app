@@ -1,3 +1,4 @@
+import { trackCheckoutClick, withUtm } from '../analytics';
 import { removeBackgroundAndCrop } from '../core/BackgroundRemover';
 import { SnowSimulation } from '../core/SnowSimulation';
 import {
@@ -160,6 +161,7 @@ export function mountLandingSite(
 
   function renderPage(): void {
     const t = STRINGS[lang];
+    const payUrl = withUtm(TRIBUTE_PAY_URL);
     const unlocked = downloads !== null;
     document.documentElement.lang = lang;
 
@@ -274,7 +276,7 @@ export function mountLandingSite(
                 <p>${t.dlLockedBannerDesc}</p>
               </div>
               <div class="unlock-banner-actions">
-                <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener" class="land-cta-primary" id="tribute-pay-btn">
+                <a href="${payUrl}" target="_blank" rel="noopener" class="land-cta-primary" id="tribute-pay-btn">
                   ${t.dlPayBtn}
                 </a>
                 <button type="button" class="sf-btn sf-btn-small" id="open-unlock-modal-btn">
@@ -367,7 +369,7 @@ export function mountLandingSite(
         <span>${t.footerCopy}</span>
         <span class="privacy-footer-links">
           <a href="/privacy">Privacy</a>
-          <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener">${t.footerBuy}</a>
+          <a href="${payUrl}" target="_blank" rel="noopener">${t.footerBuy}</a>
         </span>
       </footer>
 
@@ -378,7 +380,7 @@ export function mountLandingSite(
             <button type="button" class="sf-icon-close" id="pay-modal-close">✕</button>
           </div>
           <p class="pay-modal-p">${t.payModalStep1}</p>
-          <a href="${TRIBUTE_PAY_URL}" target="_blank" rel="noopener" class="land-cta-primary pay-tribute-cta">
+          <a href="${payUrl}" target="_blank" rel="noopener" class="land-cta-primary pay-tribute-cta">
             ${t.payModalPayLink}
           </a>
           <p class="pay-modal-p">${t.payModalStep2}</p>
@@ -426,6 +428,17 @@ export function mountLandingSite(
   }
 
   function wirePageEvents(): void {
+    // Funnel attribution: any click on a Tribute checkout link fires
+    // `checkout_click` with the stored UTMs. Delegated so it also covers
+    // links re-rendered on language switch / unlock.
+    page.addEventListener('click', (e) => {
+      const anchor = (e.target as HTMLElement | null)?.closest?.('a');
+      const href = anchor?.getAttribute('href') || '';
+      if (href.includes('web.tribute.tg/s/')) {
+        trackCheckoutClick('snowflake');
+      }
+    });
+
     page.querySelector('#lang-toggle-btn')!.addEventListener('click', () => {
       lang = lang === 'en' ? 'ru' : 'en';
       saveLang(lang);
